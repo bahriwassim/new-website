@@ -8,7 +8,7 @@ export function ProductVideos({ videos }) {
       const id = youtubeId(url);
       return <article className="product-video" key={url}>
         {id ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={`Vidéo produit ${index + 1}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /> : <video src={url} controls preload="metadata" />}
-        <a href={url} target="_blank" rel="noreferrer">Ouvrir la vidéo sur YouTube ↗</a>
+        <a href={url} target="_blank" rel="noreferrer">{id ? 'Ouvrir sur YouTube ↗' : 'Ouvrir la vidéo ↗'}</a>
       </article>;
     })}
   </div>;

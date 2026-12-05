@@ -14,7 +14,7 @@ export function SiteHeader() {
   const [mega, setMega] = useState(false);
   const [locale, setLocale] = useState('fr');
   useEffect(() => { const saved = localStorage.getItem('freedom-locale'); if (saved) setLocale(saved); }, []);
-  const setLanguage = language => { setLocale(language); localStorage.setItem('freedom-locale', language); document.documentElement.lang = language; };
+  const setLanguage = language => { setLocale(language); localStorage.setItem('freedom-locale', language); document.documentElement.lang = language; window.dispatchEvent(new Event('freedom-locale-change')); };
   const text = copy[locale];
   const closeMenus = () => { setMega(false); setOpen(false); };
 

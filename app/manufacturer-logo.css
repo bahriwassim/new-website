@@ -1,1 +1,40 @@
-.brand-logo{height:62px;display:flex;align-items:center;gap:12px;margin:auto 0 7px;min-width:190px}.brand-logo img{display:block;width:104px;height:44px;object-fit:contain}.brand-logo strong{font-weight:800;font-size:17px;letter-spacing:-.04em;color:var(--ink)}.brand-monogram{display:grid;place-items:center;width:38px;height:38px;border:2px solid var(--red);border-radius:50%;color:var(--red);font-size:11px;font-weight:900}.maker-grid a:hover .brand-logo strong{color:#fff}.maker-grid a:hover .brand-monogram{border-color:#fff;color:#fff}
+﻿.brand-logo {
+  display: grid;
+  align-content: end;
+  gap: 12px;
+  margin: auto 0 8px;
+  min-height: 90px;
+}
+
+.brand-logo-image {
+  display: grid;
+  place-items: center;
+  width: min(100%, 156px);
+  height: 60px;
+  padding: 7px 10px;
+  background: #fff;
+  border: 1px solid #e2e5e8;
+}
+
+.brand-logo-dark {
+  background: #172333;
+  border-color: #172333;
+}
+
+.brand-logo-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.brand-logo strong {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.maker-grid a:hover .brand-logo strong,
+.maker-grid a:hover p {
+  color: #fff;
+}

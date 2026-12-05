@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { SiteHeader } from './site-header';
 import { SiteFooter } from './site-footer';
 import { Preloader } from './preloader';
+import { LocaleTranslator } from './locale-translator';
 
 export function SiteShell({ children }) {
   const pathname = usePathname();
@@ -11,5 +12,5 @@ export function SiteShell({ children }) {
 
   if (isConstructionPage) return <main>{children}</main>;
 
-  return <><Preloader /><SiteHeader /><main>{children}</main><SiteFooter /></>;
+  return <><Preloader /><SiteHeader /><LocaleTranslator /><main>{children}</main><SiteFooter /></>;
 }

@@ -7,19 +7,22 @@ import { categories, manufacturers, media } from '../lib/catalog';
 export function CatalogClient({ products, initialCategory='', initialSub='', initialCollection='', initialBrand='' }) {
   const [term, setTerm] = useState('');
   const [category, setCategory] = useState(initialCategory);
+  const [sub, setSub] = useState(initialSub);
+  const families = [...new Set(products.filter(product => !category || product.category === category).map(product => product.sub))].sort((first, second) => first.localeCompare(second, 'fr'));
   const [brand, setBrand] = useState(initialBrand);
   const list = useMemo(() => products.filter(product =>
     (initialCollection !== 'consommables' || ['Implants intraoculaires', 'Chirurgie'].includes(product.category)) &&
     (!category || product.category === category) &&
-    (!initialSub || product.sub === initialSub) &&
+    (!sub || product.sub === sub) &&
     (!brand || product.brand.toLowerCase() === brand.toLowerCase()) &&
     (`${product.name} ${product.brand} ${product.sub}`.toLowerCase().includes(term.toLowerCase())
-  )), [term, category, brand, initialSub, initialCollection, products]);
+  )), [term, category, brand, sub, initialCollection, products]);
 
   return <>
     <div className="catalog-controls">
       <input value={term} onChange={event => setTerm(event.target.value)} placeholder="Rechercher un produit, une marque ou une technologie…" aria-label="Rechercher dans le catalogue" />
-      <select value={category} onChange={event => setCategory(event.target.value)} aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option>{categories.map(value => <option key={value} value={value}>{value}</option>)}</select>
+      <select value={category} onChange={event => { setCategory(event.target.value); setSub(''); }} aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option>{categories.map(value => <option key={value} value={value}>{value}</option>)}</select>
+      <select value={sub} onChange={event => setSub(event.target.value)} aria-label="Filtrer par famille"><option value="">Toutes les familles</option>{families.map(value => <option key={value} value={value}>{value}</option>)}</select>
       <select value={brand} onChange={event => setBrand(event.target.value)} aria-label="Filtrer par fabricant"><option value="">Tous les fabricants</option>{manufacturers.map(value => <option key={value} value={value}>{value}</option>)}</select>
     </div>
     {initialCollection === 'consommables' && <p className="kicker red" style={{marginTop:28}}>Consommables</p>}
