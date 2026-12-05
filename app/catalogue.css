@@ -116,3 +116,25 @@
     height: clamp(176px, 56vw, 248px);
   }
 }
+.family-card > .family-card-image {
+  background: #f4f7f9;
+  padding: clamp(10px, 1.45vw, 20px);
+}
+
+.family-card-image img {
+  mix-blend-mode: normal;
+  min-width: 0;
+}
+
+.family-card > .family-card-image-pair {
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.family-card-image-note {
+  display: block;
+  margin-top: 8px;
+  color: #536172;
+  font-size: 11px;
+}

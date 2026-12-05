@@ -50,7 +50,11 @@ export default async function CatalogueFamilyPage({ params }) {
         <h2>Choisissez votre <em>catégorie.</em></h2>
         <div className={`family-grid${page.items.length === 4 ? ' family-grid-four' : ''}`}>
           {page.items.map(child => <Link href={`/catalogue/${child.slug}`} className="family-card" key={child.slug}>
-            {child.image && <div className="family-card-image"><img src={media(child.image)} alt="" loading="lazy" decoding="async"/></div>}
+            {child.image && <div className={`family-card-image${child.detailImage ? ' family-card-image-pair' : ''}`}>
+              <img src={media(child.image)} alt={child.imageAlt || ''} loading="lazy" decoding="async"/>
+              {child.detailImage && <img src={media(child.detailImage)} alt={child.detailAlt} loading="lazy" decoding="async"/>}
+            </div>}
+            {child.illustrative && <small className="family-card-image-note">Visuel illustratif</small>}
             <h3>{child.name}</h3><p>{child.description}</p><span>Découvrir <b>→</b></span>
           </Link>)}
         </div>
