@@ -12,7 +12,7 @@ function translatePage(locale) {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = walker.nextNode())) {
-    if (node.parentElement?.closest('script,style,noscript,svg')) continue;
+    if (node.parentElement?.closest('script,style,noscript,svg,[data-no-translate]')) continue;
     const current = node.nodeValue;
     const trimmed = current.trim();
     if (!trimmed) continue;
@@ -26,6 +26,7 @@ function translatePage(locale) {
 
   const attributes = ['alt', 'aria-label', 'placeholder', 'title'];
   document.querySelectorAll(attributes.map(name => `[${name}]`).join(',')).forEach(element => {
+    if (element.closest('[data-no-translate]')) return;
     attributes.forEach(name => {
       if (!element.hasAttribute(name)) return;
       const current = element.getAttribute(name);

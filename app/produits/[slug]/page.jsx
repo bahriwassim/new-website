@@ -6,6 +6,9 @@ import { media, products } from '../../../lib/catalog';
 
 const legacySlugs = new Map([
   ['artis-multifocal', 'artis-symbiose'],
+  ['acryfold-hydrophilic', 'acryfold'],
+  ['crystalens-artis-film', 'artis-symbiose'],
+  ['geuder-posterior', 'instruments-geuder'],
   ['mr-6000-tomey', 'mr-6000'],
   ['revo-fc130-alt', 'revo-nx130'],
   ['tfc-tomey', 'tfc-1000']

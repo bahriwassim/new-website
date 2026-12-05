@@ -3,3 +3,26 @@
 @media (min-width: 901px) {
   .catalog-controls { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); }
 }
+.catalog-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1px solid #dfe5e8;
+  background: #f6f8f9;
+  color: #263747;
+  font-size: 13px;
+}
+
+.catalog-selection p {
+  margin: 0;
+}
+
+.catalog-selection a {
+  color: #a61932;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

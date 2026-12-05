@@ -1,32 +1,60 @@
-'use client';
+﻿'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
-import { categories, manufacturers, media } from '../lib/catalog';
+import { useSearchParams } from 'next/navigation';
+import { media } from '../lib/catalog';
+import { catalogueHref, matchesCatalogue, matchesSearch, readCatalogueFilters } from '../lib/catalogue-filters';
+import { en } from '../lib/translations';
+import { useLanguage } from './use-language';
 
-export function CatalogClient({ products, initialCategory='', initialSub='', initialCollection='', initialBrand='' }) {
+const collectionLabels = {
+  consommables: 'Consommables',
+  'implants-pliables': 'Implants pliables',
+  'appareils-de-chirurgie': 'Appareils de chirurgie'
+};
+
+function FilterSelect({ name, label, all, selected, values, onChange, translate }) {
+  const current = values.find(value => value.localeCompare(selected, 'fr', { sensitivity: 'base' }) === 0);
+  return <select name={name} value={current || selected} onChange={event => onChange(name, event.target.value)} aria-label={translate(label)}>
+    <option value="">{translate(all)}</option>
+    {selected && !current && <option value={selected}>{translate(selected)}</option>}
+    {values.map(value => <option key={value} value={value}>{translate(value)}</option>)}
+  </select>;
+}
+
+export function CatalogClient({ products }) {
+  const language = useLanguage();
+  const translate = text => language === 'en' ? en[text] || text : text;
+  const filters = readCatalogueFilters(useSearchParams());
   const [term, setTerm] = useState('');
-  const [category, setCategory] = useState(initialCategory);
-  const [sub, setSub] = useState(initialSub);
-  const families = [...new Set(products.filter(product => !category || product.category === category).map(product => product.sub))].sort((first, second) => first.localeCompare(second, 'fr'));
-  const [brand, setBrand] = useState(initialBrand);
-  const list = useMemo(() => products.filter(product =>
-    (initialCollection !== 'consommables' || ['Implants intraoculaires', 'Chirurgie'].includes(product.category)) &&
-    (!category || product.category === category) &&
-    (!sub || product.sub === sub) &&
-    (!brand || product.brand.toLowerCase() === brand.toLowerCase()) &&
-    (`${product.name} ${product.brand} ${product.sub}`.toLowerCase().includes(term.toLowerCase())
-  )), [term, category, brand, sub, initialCollection, products]);
+  const list = products.filter(product => matchesCatalogue(product, filters) && matchesSearch(product, term));
+  const valuesFor = (key, productValues) => [...new Set(products
+    .filter(product => matchesCatalogue(product, { ...filters, [key]: '', ...(key === 'category' ? { sub: '' } : {}) }))
+    .flatMap(productValues))].sort((first, second) => first.localeCompare(second, language));
 
-  return <>
+  function updateFilter(name, value) {
+    const next = { ...filters, [name]: value };
+    if (name === 'category' && !products.some(product => matchesCatalogue(product, next))) next.sub = '';
+    window.history.pushState(null, '', catalogueHref(next));
+  }
+
+  const scope = [collectionLabels[filters.collection], filters.category, filters.sub, filters.brand].filter(Boolean);
+  const count = new Intl.NumberFormat(language).format(list.length);
+  const countLabel = language === 'en' ? (list.length === 1 ? 'product' : 'products') : (list.length === 1 ? 'produit' : 'produits');
+
+  return <div data-no-translate>
     <div className="catalog-controls">
-      <input value={term} onChange={event => setTerm(event.target.value)} placeholder="Rechercher un produit, une marque ou une technologie…" aria-label="Rechercher dans le catalogue" />
-      <select value={category} onChange={event => { setCategory(event.target.value); setSub(''); }} aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option>{categories.map(value => <option key={value} value={value}>{value}</option>)}</select>
-      <select value={sub} onChange={event => setSub(event.target.value)} aria-label="Filtrer par famille"><option value="">Toutes les familles</option>{families.map(value => <option key={value} value={value}>{value}</option>)}</select>
-      <select value={brand} onChange={event => setBrand(event.target.value)} aria-label="Filtrer par fabricant"><option value="">Tous les fabricants</option>{manufacturers.map(value => <option key={value} value={value}>{value}</option>)}</select>
+      <input value={term} onChange={event => setTerm(event.target.value)} placeholder={translate('Rechercher un produit, une marque ou une technologie…')} aria-label={translate('Rechercher dans le catalogue')} />
+      <FilterSelect name="category" label="Filtrer par catégorie" all="Toutes les catégories" selected={filters.category} values={valuesFor('category', product => product.category)} onChange={updateFilter} translate={translate}/>
+      <FilterSelect name="sub" label="Filtrer par sous-catégorie" all="Toutes les sous-catégories" selected={filters.sub} values={valuesFor('sub', product => [product.sub, ...(product.additionalFamilies || [])])} onChange={updateFilter} translate={translate}/>
+      <FilterSelect name="brand" label="Filtrer par fabricant" all="Tous les fabricants" selected={filters.brand} values={valuesFor('brand', product => product.brand)} onChange={updateFilter} translate={translate}/>
     </div>
-    {initialCollection === 'consommables' && <p className="kicker red" style={{marginTop:28}}>Consommables</p>}
-    <p className="results">{list.length} solution{list.length > 1 ? 's' : ''} sélectionnée{list.length > 1 ? 's' : ''}</p>
-    {list.length ? <div className="catalog-grid">{list.map(product => <Link href={`/produits/${product.slug}`} className="catalog-card" key={product.slug}><div><img src={media(product.image)} alt={product.name}/></div><small>{product.brand} · {product.sub}</small><h2>{product.name}</h2><span>Voir le produit <b>→</b></span></Link>)}</div> : <div className="catalog-empty"><h2>Aucune référence{brand ? ` ${brand}` : ''} dans cette sélection.</h2><p>Écrivez-nous pour connaître les disponibilités ou retirez un filtre pour afficher le catalogue.</p><Link className="cta" href="/contact">Contacter Freedom Distribution <b>↗</b></Link></div>}
-  </>;
+    {scope.length > 0 && <div className="catalog-selection">
+      <p>{[...new Set(scope)].map(translate).join(' / ')}</p>
+      <Link href="/produits" onClick={() => setTerm('')}>{translate('Effacer les filtres')}</Link>
+    </div>}
+    <p className="results" aria-live="polite">{count} {countLabel}</p>
+    {list.length > 0 ? <div className="catalog-grid">{list.map(product => <Link href={`/produits/${product.slug}`} className="catalog-card" key={product.slug}><div><img src={media(product.image)} alt={product.name}/></div><small>{product.brand} · {translate(product.sub)}</small><h2>{translate(product.name)}</h2><span>{translate('Voir le produit')} <b>→</b></span></Link>)}</div> : <div className="catalog-empty"><h2>{translate('Aucun produit dans cette sélection.')}</h2><p>{translate('Écrivez-nous pour connaître les disponibilités ou retirez un filtre pour afficher le catalogue.')}</p><Link className="cta" href="/contact">{translate('Contacter Freedom Distribution')} <b>↗</b></Link></div>}
+  </div>;
 }
