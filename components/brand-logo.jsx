@@ -2,6 +2,7 @@
 
 const logos = {
   Appassamy: 'revisions/logo-appassamy.jpg',
+  Bolan: 'revisions/logo-bolan.png',
   Cristalens: 'logo-fabricant/LOGO_CRISTALENS_RVB.png',
   Elamed: 'revisions/logo-elamed.png',
   Focus: 'revisions/logo-focus.png',
