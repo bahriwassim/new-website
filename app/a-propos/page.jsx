@@ -1,10 +1,10 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { Reveal } from '../../components/reveal';
 import { TeamSection } from '../../components/team-section';
 import { media } from '../../lib/catalog';
 import { pageMetadata } from '../../lib/site-metadata';
 
-const heroImage = media('produits/WhatsApp Image 2026-09-30 at 12.15.04.jpeg');
+const heroImage = media('site-media/images/expertise-surgery.jpg');
 
 export const metadata = pageMetadata({
   title: 'À propos de Freedom Distribution',
@@ -26,7 +26,7 @@ export default function AboutPage() {
         </div>
       </Reveal>
       <Reveal className="about-hero-visual" delay={.12}>
-        <img src={heroImage} alt="Équipe médicale utilisant un microscope opératoire Leica" fetchPriority="high" decoding="async"/>
+        <img src={heroImage} alt="Équipe chirurgicale travaillant au microscope opératoire" fetchPriority="high" decoding="async"/>
       </Reveal>
     </section>
     <section className="about-page-content about-company">
