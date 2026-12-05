@@ -1,4 +1,4 @@
-﻿import { media } from '../lib/catalog';
+import { media } from '../lib/catalog';
 
 const logos = {
   Appassamy: 'revisions/logo-appassamy.jpg',
@@ -12,7 +12,6 @@ const logos = {
   'I-Optik': 'revisions/logo-i-optik.png',
   Leica: 'revisions/logo-leica.svg',
   Lumenis: 'revisions/logo-lumenis.png',
-  Mani: 'revisions/logo-mani.svg',
   Mediworks: 'revisions/logo-mediworks.svg',
   Meridian: 'revisions/logo-meridian.png',
   Metrovision: 'revisions/logo-metrovision.png',

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
     title: landing?.title || page.name,
     description: landing?.description || page.description,
     path: `/catalogue/${slug}`,
-    image: media(page.image),
+    image: page.image ? media(page.image) : undefined,
     index: Boolean(landing)
   });
 }
@@ -42,15 +42,15 @@ export default async function CatalogueFamilyPage({ params }) {
           <Link className="arrow-link" href={landing.href}>Filtrer les produits <b>→</b></Link>
         </div>}
       </div>
-      <div className="family-hero-image"><img src={media(page.image)} alt={page.name}/></div>
+      {page.image && <div className="family-hero-image"><img src={media(page.image)} alt={page.name}/></div>}
     </section>
     <section className="family-content">
       {page.items.length ? <>
         <p className="kicker red">Sous-catégories</p>
         <h2>Choisissez votre <em>catégorie.</em></h2>
-        <div className="family-grid">
+        <div className={`family-grid${page.items.length === 4 ? ' family-grid-four' : ''}`}>
           {page.items.map(child => <Link href={`/catalogue/${child.slug}`} className="family-card" key={child.slug}>
-            <div><img src={media(child.image)} alt={child.name}/></div>
+            {child.image && <div className="family-card-image"><img src={media(child.image)} alt="" loading="lazy" decoding="async"/></div>}
             <h3>{child.name}</h3><p>{child.description}</p><span>Découvrir <b>→</b></span>
           </Link>)}
         </div>

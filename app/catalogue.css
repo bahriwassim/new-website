@@ -73,3 +73,46 @@
 .family-product-list .catalog-card h3 {
   margin: 8px 0 16px;
 }
+.family-grid-four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.family-card {
+  padding: 14px 14px 24px;
+  border-radius: 5px;
+}
+
+.family-card > .family-card-image {
+  height: clamp(176px, 21vw, 286px);
+  background: #f2f5f7;
+  border-radius: 3px;
+  padding: 14px;
+}
+
+.family-card-image img {
+  object-fit: contain;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  mix-blend-mode: multiply;
+}
+
+.family-card p {
+  min-height: 0;
+  margin-bottom: 16px;
+}
+
+.family-card:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .family-grid-four {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .family-card > .family-card-image {
+    height: clamp(176px, 56vw, 248px);
+  }
+}
