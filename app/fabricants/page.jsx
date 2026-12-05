@@ -1,6 +1,14 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { BrandLogo } from '../../components/brand-logo';
 import { manufacturers, products } from '../../lib/catalog';
+
+import { pageMetadata } from '../../lib/site-metadata';
+
+export const metadata = pageMetadata({
+  title: 'Fabricants de matériel ophtalmologique',
+  description: 'Retrouvez les fabricants distribués par Freedom Distribution et leurs équipements, implants et instruments disponibles au catalogue.',
+  path: '/fabricants'
+});
 
 export default function Manufacturers() {
   return <>

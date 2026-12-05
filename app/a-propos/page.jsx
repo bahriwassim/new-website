@@ -1,7 +1,15 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { Reveal } from '../../components/reveal';
 import { TeamSection } from '../../components/team-section';
 import { media } from '../../lib/catalog';
+
+import { pageMetadata } from '../../lib/site-metadata';
+
+export const metadata = pageMetadata({
+  title: 'À propos de Freedom Distribution',
+  description: 'Découvrez Freedom Distribution, son équipe et ses activités dans la distribution de matériel ophtalmologique en Tunisie.',
+  path: '/a-propos'
+});
 
 export default function AboutPage() {
   return <>

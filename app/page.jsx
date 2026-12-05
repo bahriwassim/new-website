@@ -18,7 +18,7 @@ export default function Home() {
   return <>
     <section className="hero-premium">
       <video className="hero-video" autoPlay muted loop playsInline preload="auto" poster={media('produits/WhatsApp Image 2026-09-30 at 12.15.04.jpeg')}><source src={media('produits/hero-motion.mp4')} type="video/mp4"/></video>
-      <div className="hero-copy"><Reveal><p className="kicker">Freedom Distribution <i/> Tunisia · Africa</p><h1>L’innovation médicale<br/><em>au service de la vision.</em></h1><p>Un partenaire MedTech dédié aux équipements, implants et technologies ophtalmologiques de précision.</p><div className="hero-actions"><Link className="cta" href="#solutions">Découvrir nos solutions <b>→</b></Link><Link className="link-light" href="/contact">Demander un devis ↗</Link></div></Reveal></div>
+      <div className="hero-copy"><Reveal><p className="kicker">Freedom Distribution <i/> Tunisia · Africa</p><h1>Matériel ophtalmologique<br/><em>en Tunisie.</em></h1><p>Un partenaire MedTech dédié aux équipements, implants et technologies ophtalmologiques de précision.</p><div className="hero-actions"><Link className="cta" href="/contact">Demander un devis <b>→</b></Link><Link className="link-light" href="/produits">Voir le catalogue <b>↗</b></Link></div></Reveal></div>
       <a className="hero-scroll" href="#partners"><span>Défiler</span><i aria-hidden="true">↓</i></a>
     </section>
 

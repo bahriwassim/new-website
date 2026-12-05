@@ -26,3 +26,50 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.quote-form-note {
+  color: #425162;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.contact-page form .cta {
+  justify-self: start;
+  width: fit-content;
+  text-align: left;
+}
+
+.quote-draft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.quote-draft a,
+.quote-draft button {
+  margin: 0;
+  color: #a61932;
+  font: inherit;
+  text-decoration: underline;
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.quote-draft p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.product-quote {
+  margin-top: 28px;
+}
+.family-product-list {
+  margin-top: 48px;
+}
+
+.family-product-list .catalog-card h3 {
+  margin: 8px 0 16px;
+}

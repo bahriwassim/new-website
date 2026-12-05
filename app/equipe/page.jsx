@@ -1,5 +1,13 @@
-﻿import { Reveal } from '../../components/reveal';
+import { Reveal } from '../../components/reveal';
 import { TeamSection } from '../../components/team-section';
+
+import { pageMetadata } from '../../lib/site-metadata';
+
+export const metadata = pageMetadata({
+  title: 'Équipe et accompagnement en ophtalmologie',
+  description: 'Découvrez l’équipe commerciale et technique de Freedom Distribution, au service des établissements d’ophtalmologie en Tunisie.',
+  path: '/equipe'
+});
 
 export default function TeamPage() {
   return <>
