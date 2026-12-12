@@ -1,0 +1,87 @@
+FREEDOM OPHTALMIQUES
+Retouches du catalogue d’après FREEDOM PRODUCTS.xlsx et produitsmanquantes.txt
+
+Modifications appliquées dans le code du site
+- 61 présentations ajoutées ou révisées. Le détail figure en fin de fichier.
+- Artis Prime torique, IDRA, Surgicut 3W et AP-3500 retirés du catalogue. Artis T PL E torique, IDRA X, Couteaux droits Surgicut et AP-4000 restent des fiches distinctes.
+- Les trois fiches Mani signalées pour suppression étaient déjà absentes du catalogue local.
+- TSL-7000 : une seule fiche Tomey présente H, H Digital, Z et Z Digital. L’adresse existante /produits/tsl-7000h est conservée et les trois anciennes adresses de variantes redirigent vers elle.
+- TSL-4000 : les configurations H et Z sont décrites sur la même fiche et partagent la brochure existante.
+- Implants PMMA Freedom : extrait du catalogue Freedom rattaché sous un intitulé adapté.
+- S390L est affiché sous le nom S390L Firefly. L’introduction de Monaco Pro utilise désormais le nom complet.
+- REVO FC130 et REVO HR : fiches existantes enrichies, avec leurs brochures.
+
+Retours du classeur et points à confirmer
+- Surgicut 3W : « supprimer » a été appliqué à la fiche et « pas besoin » a été lu comme une remarque sur la documentation commune.
+- I-Optik (AFC-100, ARK-910, AXL-100, KR-9000 et KR-9600) : les mentions « disponible » concernent des fiches et des brochures déjà présentes. Les gammes d’instruments Appassamy, Focus, Geuder et Pricon ont été laissées telles quelles selon les remarques du classeur.
+- Couteaux Geuder et Couteaux droits Surgicut : le classeur comporte à la fois une description et une remarque « pas besoin » ou « c pas la peine ». Les fiches existantes ont été conservées.
+- Appalens 207 et Brilliant AAOM 230/250 LED : texte ajouté. Les PDF officiels de ces modèles restent à fournir. Les différences précises entre AAOM 230 et AAOM 250 restent à documenter.
+- Meridian 5G 532 : le classeur demande un nouveau PDF. Les copies locales ont le même SHA-256. La fiche conserve la documentation disponible en attendant le nouveau fichier.
+- Freedom Ring et Freedom Segment Ring : les réponses sont vides. Les caractéristiques complémentaires restent à fournir.
+- Rétracteur d’iris Geuder G-34523-1 : la remarque « FAUT » reste à préciser.
+- F-Decalin seringue : la fiche est déjà au catalogue avec son PDF. Le classeur ne contient pas de réponse dédiée.
+- EasyGas : le classeur indique un volume différent du catalogue en place. Les textes ajoutés reprennent la composition et le volume existant de la fiche SF6 a été conservé.
+- Siluron 5000, RC-900 et Plusoptix : les valeurs ou intitulés à confirmer dans les brochures ont été écartés. Les textes publiables ont été reformulés sans promesses de résultats cliniques.
+
+Présentations ajoutées et révisées, par ligne du classeur
+- Ligne 7 : Appalens PMMA (/produits/appalens-pmma)
+- Ligne 8 : Brilliant AAOM 230/250 LED (/produits/brilliant-aaom)
+- Ligne 10 : APPA YAG (/produits/appa-yag)
+- Ligne 12 : Jericho 532 nm (/produits/jericho)
+- Ligne 13 : YAG SLT Combo (/produits/appa-yag-slt)
+- Ligne 14 : Artis PL E (/produits/artis-pl-e)
+- Ligne 15 : Artis PL M (/produits/artis-bifocal)
+- Ligne 16 : Artis Prime (/produits/artis-prime)
+- Ligne 18 : Artis Symbiose (/produits/artis-symbiose)
+- Ligne 19 : Artis T PL E torique (/produits/artis-torique)
+- Ligne 20 : EasyTon (/produits/easyton)
+- Ligne 24 : Iris Claw PMMA (/produits/iris-claw-pmma)
+- Ligne 26 : Densiron 68 (/produits/densiron-68)
+- Ligne 27 : Densiron Xtra (/produits/densiron-xtra)
+- Ligne 28 : F-Decalin flacon (/produits/f-decalin-vial)
+- Ligne 30 : megaTRON S4 HPS (/produits/geuder-megatron-s4-hps)
+- Ligne 32 : Siluron 2000 (/produits/siluron-2000)
+- Ligne 33 : Siluron 5000 (/produits/siluron-5000)
+- Ligne 39 : PROVEO 8 avec EnFocus (/produits/leica-enfocus)
+- Ligne 40 : OptiLight (/produits/optilight)
+- Ligne 44 : S390L (FIREFLY) (/produits/s390l)
+- Ligne 45 : Scansys TA517 (/produits/scansys-ta517)
+- Ligne 46 : Meridian 5G 532 (/produits/meridian-5g)
+- Ligne 47 : MonCVone (/produits/moncv-one)
+- Ligne 48 : FUNDO (/produits/fundo)
+- Ligne 49 : PTS 2000 (/produits/pts-2000)
+- Ligne 50 : PTS 925 (/produits/pts-925)
+- Ligne 51 : REVO 2 (/produits/revo-2)
+- Ligne 52 : REVO NX130 (/produits/revo-nx130)
+- Ligne 53 : REVO FC 130 (/produits/revo-fc130)
+- Ligne 54 : REVO HR (/produits/revo-hr)
+- Ligne 56 : Silverstone (/produits/silverstone)
+- Ligne 57 : QuickSee Free Pro (/produits/quicksee-free)
+- Ligne 58 : Plusoptix Vision Screener (/produits/plusoptix)
+- Ligne 60 : RayOne 600C Aspheric (/produits/rayone-aspheric-600c)
+- Ligne 61 : RayOne 800C Hydrophobic Aspheric (/produits/rayone-hydrophobic-aspheric)
+- Ligne 62 : SOPHI (/produits/sophi)
+- Ligne 63 : Activa (/produits/activa)
+- Ligne 65 : IDRA X (/produits/idra-x)
+- Ligne 66 : OS1000 (/produits/os-1000)
+- Ligne 69 : 700GL (/produits/700gl)
+- Ligne 70 : 700GL NSW (/produits/sl-700gl-nsw)
+- Ligne 71 : AT-1 (/produits/takagi-at-1)
+- Ligne 72 : MS1 (/produits/takagi-ms1)
+- Ligne 73 : OM-19 (/produits/takagi-om19)
+- Ligne 74 : OM-6 (/produits/takagi-om6)
+- Ligne 75 : OM-9 (/produits/takagi-om9)
+- Ligne 76 : EM-4000 (/produits/em-4000)
+- Ligne 77 : MR-6000 (/produits/mr-6000)
+- Ligne 78 : OA-2000 (/produits/oa-2000)
+- Ligne 79 : RC-5000 (/produits/rc-5000)
+- Ligne 80 : RC-900 (/produits/rc-900)
+- Ligne 81 : Tomey TSL-4000H (/produits/tsl-4000)
+- Ligne 83 : Tomey TSL-900 (/produits/tsl-900)
+- Ligne 84 : TOP-1000 (/produits/top1000)
+- Ligne 85 : UD-800 (/produits/ud-800)
+- Ligne 93 : EasyGas C2F6 (/produits/easygas-c2f6)
+- Ligne 94 : EasyGas C3F8 (/produits/easygas-c3f8)
+- Ligne 98 : Siluron 1000 (/produits/siluron-1000)
+- Ligne 107 : AP-4000 (/produits/ap-4000)
+- Ligne 108 : TSL-7000 (/produits/tsl-7000h)
