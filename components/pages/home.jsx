@@ -37,12 +37,12 @@ export default function Home({ locale = 'fr' }) {
         <source src={'/site-assets/hero-motion-mobile.mp4'} type="video/mp4" media="(max-width: 767px)"/>
         <source src={media('produits/hero-motion.mp4')} type="video/mp4"/>
       </video>
-      <div className="hero-copy"><Reveal>
+      <div className="hero-copy"><div className="hero-intro">
         <p className="kicker">Freedom Distribution</p>
         <h1>{t('Matériel ophtalmologique', 'Ophthalmic equipment')}<br/><em>{t('en Tunisie et en Afrique.', 'in Tunisia and Africa.')}</em></h1>
         <p>{t('Freedom Distribution, partenaire MedTech dédié aux équipements, implants et technologies ophtalmologiques de précision pour les cabinets, cliniques et hôpitaux.', 'Freedom Distribution is a MedTech partner supplying precision ophthalmic equipment, implants and technologies for practices, clinics and hospitals.')}</p>
         <div className="hero-actions"><Link className="cta" href={href('/contact')}>{quote} <b>→</b></Link><Link className="link-light" href={href('/produits')}>{t('Voir le catalogue', 'View the catalogue')} <b>↗</b></Link></div>
-      </Reveal></div>
+      </div></div>
       <a className="hero-scroll" href="#partners"><span>{t('Défiler', 'Scroll')}</span><i aria-hidden="true">↓</i></a>
     </section>
 
