@@ -198,3 +198,39 @@
 @media (min-width: 651px) and (max-width: 900px) {
   .solution-grid-next .solution-tile:hover > div { width: 82%; }
 }
+
+.mega-seven .mega-groups a {
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.mega-seven .mega-groups a:focus-visible,
+.mega-seven .mega-groups a:hover {
+  background-color: #fcecef;
+  color: #a6001e;
+}
+
+.mega-seven .mega-cta {
+  transition: background-color 180ms ease;
+}
+
+.mega-seven .mega-cta i {
+  display: inline-block;
+  transition: transform 180ms ease;
+}
+
+.mega-seven .mega-cta:hover,
+.mega-seven .mega-cta:focus-visible {
+  background-color: #24384b;
+}
+
+.mega-seven .mega-cta:hover i,
+.mega-seven .mega-cta:focus-visible i {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mega-seven a { transition: none; }
+  .mega-seven .mega-cta i { transition: none; transform: none !important; }
+}

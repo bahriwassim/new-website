@@ -7,7 +7,7 @@ const solutions = [
   ['chirurgie', 'Chirurgie', 'Surgery'], ['oct', 'OCT', 'OCT'],
   ['microscopes-operatoires', 'Microscopes opératoires', 'Operating microscopes'],
   ['appareils-de-chirurgie', 'Appareils de chirurgie', 'Surgical systems'],
-  ['dry-eye', 'Œil sec', 'Dry eye']
+  ['dry-eye', 'Dry Eye', 'Dry Eye']
 ];
 
 export function SiteFooter({ locale }) {
