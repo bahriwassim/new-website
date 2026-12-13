@@ -18,6 +18,6 @@ export function SiteFooter({ locale }) {
     <div><b>Freedom Distribution</b><Link href={href('/a-propos')}>{t('À propos de nous', 'About us')}</Link><Link href={href('/a-propos#equipe')}>{t('Notre équipe', 'Our team')}</Link><Link href={href('/fabricants')}>{t('Nos fabricants', 'Our manufacturers')}</Link><Link href={href('/services')}>Services</Link><Link href={href('/contact')}>Contact</Link></div>
     <div><b>Solutions</b>{solutions.map(([slug, fr, en]) => <Link key={slug} href={href('/catalogue/' + slug)}>{t(fr, en)}</Link>)}</div>
     <div className="footer-addresses"><b>{t('Nos implantations', 'Our locations')}</b><address><strong>Sousse</strong>Immeuble Freedom<br/>Av. Ibn Jazzar, 4000 Sousse</address><address><strong>Tunis</strong>Avenue 9 Avril N° 167<br/>Tunis</address><address><strong>Sfax</strong>IMM El Borj · Bloc B<br/>Bureau N° B4, Sfax</address></div>
-    <div className="copyright"><a href="mailto:smaoui.amine@freedomophtalmiques.com">smaoui.amine@freedomophtalmiques.com</a><span>© 2026 Freedom Distribution<br/>{t('Tous droits réservés.', 'All rights reserved.')}</span><span>{t('Développé par Stiky Consulting', 'Developed by Stiky Consulting')}</span></div>
+    <div className="copyright"><a href="mailto:smaoui.amine@freedomophtalmiques.com">smaoui.amine@freedomophtalmiques.com</a><span>© 2026 Freedom Distribution<br/>{t('Tous droits réservés.', 'All rights reserved.')}</span><a href="https://www.stiky-consulting.com/">{t('Développé par Stiky Consulting', 'Developed by Stiky Consulting')}</a></div>
   </footer>;
 }

@@ -2,7 +2,7 @@ FREEDOM OPHTALMIQUES — TÂCHES RESTANTES
 
 Informations à confirmer avec Freedom Distribution
 [ ] Établir la liste exacte des pays réellement desservis. Mettre ensuite à jour le paragraphe de l’accueil en français et en anglais, ainsi que la zone desservie dans les données structurées si nécessaire.
-[ ] Obtenir les portraits d’équipe validés. Remplacer les visuels illustratifs, retirer la mention temporaire et ajouter des textes alternatifs nominatifs en français et en anglais. Exemple : « Amine Smaoui, directeur général de Freedom Distribution ».
+[ ] Obtenir les portraits validés d’Eslem Zalila, Mestiri Malek, Hmaidia Borhen et Issam Mrabet. Remplacer leurs visuels illustratifs, retirer les mentions temporaires associées et ajouter des textes alternatifs nominatifs en français et en anglais.
 [ ] Valider la portée et les modalités du conseil, de l’installation, de la formation et du support technique par modèle et zone d’intervention. Actualiser les textes FR et EN de l’accueil, de la page Services et des fiches produit selon les prestations confirmées.
 
 Fiches produit et documentation
@@ -19,3 +19,6 @@ Contrôles après mise en ligne
 [ ] Tester les redirections HTTP et sans www vers https://www.freedomophtalmiques.com en un seul saut. Vérifier notamment une ancienne URL catalogue à paramètres et la conservation de la présélection des devis sur /contact?product=….
 [ ] Exécuter le Rich Results Test de Google sur l’accueil, une catégorie et les fiches prioritaires, puis examiner la détection de Organization et BreadcrumbList. Le balisage Product doit conserver uniquement les données disponibles, sans prix, avis ou offres inventés.
 [ ] Recontrôler sur mobile et ordinateur le sélecteur FR/EN, la largeur du formulaire de devis et le chargement de la vidéo adaptée à l’écran.
+
+Envoi des demandes de devis
+[ ] Configurer RESEND_API_KEY et QUOTE_FROM_EMAIL dans les variables serveur du projet Vercel. Vérifier le domaine de l’expéditeur dans Resend, puis confirmer la réception des demandes à smaoui.amine@freedomophtalmiques.com.
