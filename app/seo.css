@@ -234,3 +234,53 @@
   .mega-seven a { transition: none; }
   .mega-seven .mega-cta i { transition: none; transform: none !important; }
 }
+
+.whatsapp-icon { display: none; }
+
+@media (max-width: 650px) {
+  /* A transformed main would anchor fixed actions to the page instead of the viewport. */
+  main:has(.product-action-bar) { animation: none; transform: none; }
+  .preloader, .hero-premium .hero-scroll, .hero-premium::before { display: none; }
+  .hero-premium { min-height: 0; padding: 40px 22px; }
+  .hero-premium .hero-copy { width: 100%; min-width: 0; }
+  .hero-premium .hero-intro > .kicker { font-size: 12px; }
+  .hero-premium h1 { font-size: clamp(32px, 9vw, 46px); }
+  .hero-intro .hero-actions { gap: 6px 20px; margin-top: 22px; }
+  .hero-actions .link-light, .hero-product-actions .document-shortcut,
+  #site-navigation > a, .nav-mobile-languages a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  #site-navigation { row-gap: 0; max-height: calc(100dvh - 68px); overflow-y: auto; }
+  .whatsapp-float { width: 48px; padding: 0; justify-content: center; }
+  .whatsapp-icon { display: block; }
+  .whatsapp-label, body:has(.contact-page) .whatsapp-float,
+  body:has(.site-header.header-open) .whatsapp-float { display: none; }
+
+  .page-hero, .product-hero, .contact-page { padding: 36px 20px; gap: 24px; min-height: 0; }
+  .page-hero h1, .contact-page h1, .product-hero h1 {
+    font-size: clamp(32px, 8.6vw, 44px);
+    overflow-wrap: anywhere;
+  }
+  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-card, .product-info, .product-hero { overflow-wrap: anywhere; }
+  .catalog-filter-sheet { grid-template-columns: minmax(0, 1fr); }
+  .catalog-filter-sheet select, .catalog-controls input { min-width: 0; width: 100%; font: inherit; font-size: 16px; }
+  .contact-page form { grid-template-columns: minmax(0, 1fr); }
+  .contact-page form > * { grid-column: 1; min-width: 0; }
+  .contact-page label { font-size: 12px; }
+  .contact-page input, .contact-page textarea { font-size: 16px; min-height: 44px; }
+  .contact-page a[href^="mailto"] { font-size: clamp(13px, 3.8vw, 17px); }
+  .product-info { padding: 40px 20px; }
+  .product-hero .hero-product-actions .cta { display: none; }
+  .solution-grid-next { grid-template-columns: minmax(0, 1fr); }
+  .solution-section, .solution-grid-next > * { min-width: 0; overflow-wrap: anywhere; }
+  .manufacturer-strip { padding-top: 44px; }
+  .partner-copy { opacity: 1 !important; transform: none !important; }
+  .hero-premium .hero-video { left: 0; width: 100%; }
+  .hero-premium::after { background: linear-gradient(95deg, #080d14f5, #080d14bc); }
+  .product-hero .hero-product-actions { gap: 0 14px; }
+  .product-action-bar .cta { padding-inline: 5px; letter-spacing: .02em; }
+  .product-action-bar .cta b { display: none; }
+}

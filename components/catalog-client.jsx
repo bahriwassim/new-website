@@ -62,7 +62,7 @@ export function CatalogClient({ products, locale: language, initialBrand }) {
 
   return <div data-no-translate>
     <div className="catalog-controls">
-      <input value={term} onChange={event => setTerm(event.target.value)} placeholder={translate('Rechercher un produit, une marque ou une technologie…')} aria-label={translate('Rechercher dans le catalogue')} />
+      <input value={term} onChange={event => setTerm(event.target.value)} placeholder={english ? 'Search…' : 'Rechercher…'} aria-label={translate('Rechercher dans le catalogue')} />
       <div className="catalog-desktop-filters">{filterFields}</div>
       <button className="catalog-filter-trigger" type="button" aria-haspopup="dialog" aria-controls="catalog-filter-dialog" onClick={() => dialog.current?.showModal()}>
         {english ? 'Filters' : 'Filtres'}{scope.length > 0 && <span>{scope.length}</span>}
