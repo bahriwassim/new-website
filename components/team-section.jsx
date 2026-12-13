@@ -3,7 +3,6 @@
 import { media } from '../lib/catalog';
 import { en } from '../lib/translations';
 import { Reveal } from './reveal';
-import { useLanguage } from './use-language';
 
 const team = [
   { name: 'Amine Smaoui', role: 'Directeur général', image: 'team-amine.jpg' },
@@ -15,8 +14,7 @@ const team = [
   { name: 'Issam Mrabet', role: 'Commercial', image: 'team-issam.jpg' }
 ];
 
-export function TeamSection() {
-  const language = useLanguage();
+export function TeamSection({ locale: language }) {
   const translate = text => language === 'en' ? en[text] || text : text;
 
   return <section id="equipe" className="team-page" aria-labelledby="team-title" data-no-translate>
@@ -27,7 +25,7 @@ export function TeamSection() {
     <div className="team-grid">
       {team.map((member, index) => <Reveal className="team-member" key={member.name} delay={(index % 4) * .055}>
         <article className="team-card">
-          <div className="team-photo"><img src={media(`site-media/images/${member.image}`)} alt="" loading="lazy" decoding="async"/></div>
+          <div className="team-photo"><img src={media(`site-media/images/${member.image}`)} alt={translate('Portrait illustratif temporaire')} loading="lazy" decoding="async"/></div>
           <div className="team-card-caption">
             <h3>{member.name}</h3>
             <p>{translate(member.role)}</p>

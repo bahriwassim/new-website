@@ -26,12 +26,12 @@ main{animation:pageIn .42s cubic-bezier(.22,1,.36,1) both}.hero-premium:after,.p
     display: block;
   }
 
-  .nav-mobile-languages .languages button {
+  .nav-mobile-languages .languages a {
     min-width: 38px;
     min-height: 34px;
   }
 
-  .nav-mobile-languages button::after {
+  .nav-mobile-languages .languages a::after {
     display: none;
   }
 }

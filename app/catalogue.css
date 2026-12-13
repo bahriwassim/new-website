@@ -21,7 +21,11 @@
   margin: 0;
 }
 
-.catalog-selection a {
+.catalog-selection button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
   color: #a61932;
   text-decoration: underline;
   text-underline-offset: 3px;

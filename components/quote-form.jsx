@@ -1,7 +1,6 @@
 ﻿'use client';
 
 import { useState } from 'react';
-import { useLanguage } from './use-language';
 
 const copy = {
   fr: {
@@ -22,8 +21,8 @@ const copy = {
   }
 };
 
-export function QuoteForm({ interest, email }) {
-  const text = copy[useLanguage()];
+export function QuoteForm({ interest, email, locale }) {
+  const text = copy[locale];
   const [draft, setDraft] = useState(null);
   const [feedback, setFeedback] = useState('');
 

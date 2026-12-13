@@ -1,0 +1,21 @@
+FREEDOM OPHTALMIQUES — TÂCHES RESTANTES
+
+Informations à confirmer avec Freedom Distribution
+[ ] Établir la liste exacte des pays réellement desservis. Mettre ensuite à jour le paragraphe de l’accueil en français et en anglais, ainsi que la zone desservie dans les données structurées si nécessaire.
+[ ] Obtenir les portraits d’équipe validés. Remplacer les visuels illustratifs, retirer la mention temporaire et ajouter des textes alternatifs nominatifs en français et en anglais. Exemple : « Amine Smaoui, directeur général de Freedom Distribution ».
+[ ] Valider la portée et les modalités du conseil, de l’installation, de la formation et du support technique par modèle et zone d’intervention. Actualiser les textes FR et EN de l’accueil, de la page Services et des fiches produit selon les prestations confirmées.
+
+Fiches produit et documentation
+[ ] Étendre les tableaux techniques aux autres fiches. Relever chaque valeur dans la brochure du fabricant, citer la page, distinguer les options selon la configuration et traduire les libellés en anglais.
+[ ] Récupérer les brochures de l’Appalens 207 et du Brilliant AAOM 230/250 LED. Documenter les différences entre AAOM 230 et AAOM 250 à partir des références fabricant.
+[ ] Obtenir le nouveau PDF du Meridian 5G 532 signalé dans le classeur et remplacer le document en place après vérification.
+[ ] Relever les références et diamètres des Freedom Ring ainsi que les dimensions et le type de crochet du Freedom Segment Ring FCS-10.
+[ ] Clarifier la remarque « FAUT » pour le rétracteur d’iris Geuder G-34523-1 et confirmer son conditionnement. Clarifier le retour sur les descriptions des couteaux Geuder et des couteaux droits Surgicut.
+[ ] Vérifier si un repère de page doit être ajouté au PDF commun pour F-Decalin seringue. Voir aussi les autres liens de documentation commune dans le rapport final-retouche-produit.txt.
+[ ] Vérifier les volumes EasyGas par référence, les caractéristiques du Siluron 5000, la référence RC-900 et le modèle Plusoptix illustré dans les brochures correspondantes.
+
+Contrôles après mise en ligne
+[ ] Vérifier que le déploiement sert les URL françaises et anglaises, les canoniques, les quatre valeurs hreflang et le sitemap sans URL à paramètres.
+[ ] Tester les redirections HTTP et sans www vers https://www.freedomophtalmiques.com en un seul saut. Vérifier notamment une ancienne URL catalogue à paramètres et la conservation de la présélection des devis sur /contact?product=….
+[ ] Exécuter le Rich Results Test de Google sur l’accueil, une catégorie et les fiches prioritaires, puis examiner la détection de Organization et BreadcrumbList. Le balisage Product doit conserver uniquement les données disponibles, sans prix, avis ou offres inventés.
+[ ] Recontrôler sur mobile et ordinateur le sélecteur FR/EN, la largeur du formulaire de devis et le chargement de la vidéo adaptée à l’écran.

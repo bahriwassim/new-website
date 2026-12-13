@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { localPath } from '../lib/site-routes';
+import { productName, productType } from '../lib/product-copy';
 import { media } from '../lib/catalog';
-import { catalogueHref, matchesCatalogue, matchesSearch, readCatalogueFilters } from '../lib/catalogue-filters';
+import { matchesCatalogue, matchesSearch } from '../lib/catalogue-filters';
 import { en } from '../lib/translations';
-import { useLanguage } from './use-language';
 
 const collectionLabels = {
   consommables: 'Consommables',
@@ -23,12 +23,12 @@ function FilterSelect({ name, label, all, selected, values, onChange, translate 
   </select>;
 }
 
-export function CatalogClient({ products }) {
-  const language = useLanguage();
+export function CatalogClient({ products, locale: language, initialBrand }) {
+  const href = path => localPath(path, language);
   const translate = text => language === 'en' ? en[text] || text : text;
-  const filters = readCatalogueFilters(useSearchParams());
+  const [filters, setFilters] = useState({ category: '', sub: '', brand: initialBrand, collection: '' });
   const [term, setTerm] = useState('');
-  const list = products.filter(product => matchesCatalogue(product, filters) && matchesSearch(product, term));
+  const list = products.filter(product => matchesCatalogue(product, filters) && (matchesSearch(product, term) || (language === 'en' && matchesSearch({ ...product, name: productName(product, language), sub: productType(product, language), category: translate(product.category) }, term))));
   const valuesFor = (key, productValues) => [...new Set(products
     .filter(product => matchesCatalogue(product, { ...filters, [key]: '', ...(key === 'category' ? { sub: '' } : {}) }))
     .flatMap(productValues))].sort((first, second) => first.localeCompare(second, language));
@@ -36,7 +36,7 @@ export function CatalogClient({ products }) {
   function updateFilter(name, value) {
     const next = { ...filters, [name]: value };
     if (name === 'category' && !products.some(product => matchesCatalogue(product, next))) next.sub = '';
-    window.history.pushState(null, '', catalogueHref(next));
+    setFilters(next);
   }
 
   const scope = [collectionLabels[filters.collection], filters.category, filters.sub, filters.brand].filter(Boolean);
@@ -52,9 +52,9 @@ export function CatalogClient({ products }) {
     </div>
     {scope.length > 0 && <div className="catalog-selection">
       <p>{[...new Set(scope)].map(translate).join(' / ')}</p>
-      <Link href="/produits" onClick={() => setTerm('')}>{translate('Effacer les filtres')}</Link>
+      <button type="button" onClick={() => { setTerm(''); setFilters({ category: '', sub: '', brand: '', collection: '' }); }}>{translate('Effacer les filtres')}</button>
     </div>}
     <p className="results" aria-live="polite">{count} {countLabel}</p>
-    {list.length > 0 ? <div className="catalog-grid">{list.map(product => <Link href={`/produits/${product.slug}`} className="catalog-card" key={product.slug}><div><img src={media(product.image)} alt={product.name}/></div><small>{product.brand} · {translate(product.sub)}</small><h2>{translate(product.name)}</h2><span>{translate('Voir le produit')} <b>→</b></span></Link>)}</div> : <div className="catalog-empty"><h2>{translate('Aucun produit dans cette sélection.')}</h2><p>{translate('Écrivez-nous pour connaître les disponibilités ou retirez un filtre pour afficher le catalogue.')}</p><Link className="cta" href="/contact">{translate('Contacter Freedom Distribution')} <b>↗</b></Link></div>}
+    {list.length > 0 ? <div className="catalog-grid">{list.map(product => <Link href={href(`/produits/${product.slug}`)} className="catalog-card" key={product.slug}><div><img src={media(product.image)} alt={productName(product, language)} loading="lazy"/></div><small>{product.brand} · {translate(product.sub)}</small><h2>{productName(product, language)}</h2><span>{translate('Voir le produit')} <b>→</b></span></Link>)}</div> : <div className="catalog-empty"><h2>{translate('Aucun produit dans cette sélection.')}</h2><p>{translate('Écrivez-nous pour connaître les disponibilités ou retirez un filtre pour afficher le catalogue.')}</p><Link className="cta" href={href("/contact")}>{translate('Contacter Freedom Distribution')} <b>↗</b></Link></div>}
   </div>;
 }
