@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <radialGradient id="background" cy="35%" r="75%">
+      <stop stop-color="#fafbfc"/>
+      <stop offset="1" stop-color="#d6dfe6"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h400v500H0z"/>
+  <path fill="#465568" d="M20 500c5-87 22-116 86-141l42-18c12-6 13-17 13-39-15-12-26-33-30-53-14-2-22-46-10-49-10-68 16-105 79-105s89 37 79 105c12 3 4 47-10 49-4 20-15 41-30 53 0 22 1 33 13 39l42 18c64 25 81 54 86 141Z"/>
+</svg>
