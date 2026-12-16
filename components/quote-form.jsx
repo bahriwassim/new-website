@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 
 const copy = {
   fr: {
@@ -28,7 +28,6 @@ export function QuoteForm({ interest, email, locale }) {
   const [draft, setDraft] = useState(null);
   const [feedback, setFeedback] = useState('');
   const [status, setStatus] = useState('idle');
-  const submission = useRef(null);
 
   async function sendQuote(event) {
     event.preventDefault();
@@ -36,10 +35,6 @@ export function QuoteForm({ interest, email, locale }) {
     const form = event.currentTarget;
     const fields = new FormData(form);
     const payload = Object.fromEntries(fields);
-    const fingerprint = JSON.stringify(payload);
-    if (submission.current?.fingerprint !== fingerprint) {
-      submission.current = { fingerprint, requestId: crypto.randomUUID() };
-    }
     const product = fields.get('interest').trim();
     const subject = product ? `${text.subject} – ${product}` : text.subject;
     const body = [
@@ -58,12 +53,11 @@ export function QuoteForm({ interest, email, locale }) {
       const response = await fetch('/api/quotes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, requestId: submission.current.requestId })
+        body: JSON.stringify(payload)
       });
       const result = await response.json();
       if (!response.ok || result.sent !== true) throw new Error('Quote not sent');
       form.reset();
-      submission.current = null;
       setStatus('sent');
     } catch {
       setDraft({ href, body });

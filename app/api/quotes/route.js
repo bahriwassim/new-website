@@ -28,31 +28,23 @@ export async function POST(request) {
     return Response.json({ error: 'invalid' }, { status: 400 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.QUOTE_FROM_EMAIL;
-  if (!apiKey || !from) return Response.json({ error: 'unavailable' }, { status: 503 });
-
   const subject = quote.interest ? 'Demande de devis – ' + quote.interest.replace(/[\r\n]+/g, ' ') : 'Demande de devis ophtalmologie';
-  const text = [
-    'Nom : ' + quote.name,
-    'Établissement : ' + quote.organization,
-    'E-mail : ' + quote.email,
-    'Produit ou fabricant : ' + quote.interest,
-    '',
-    quote.message
-  ].join('\n');
 
   try {
-    const response = await fetch('https://api.resend.com/emails', {
+    const response = await fetch('https://formsubmit.co/ajax/' + salesEmail, {
       method: 'POST',
       headers: {
-        Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json',
-        ...(/^[a-f0-9-]{36}$/i.test(input.requestId || '') && { 'Idempotency-Key': 'quote/' + input.requestId })
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Referer: request.headers.get('referer') || request.url
       },
-      body: JSON.stringify({ from, to: [salesEmail], reply_to: quote.email, subject, text }),
+      body: JSON.stringify({ ...quote, _subject: subject, _replyto: quote.email, _template: 'table' }),
       signal: AbortSignal.timeout(10000)
     });
-    if (response.ok) return Response.json({ sent: true });
+    const result = await response.json();
+    if (response.ok && (result.success === true || result.success === 'true')) {
+      return Response.json({ sent: true });
+    }
     console.error('Quote email provider response:', response.status);
   } catch (error) {
     console.error('Quote email transport failed:', error.name);
