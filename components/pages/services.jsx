@@ -12,7 +12,7 @@ export default function Services({ locale }) {
     </section>
     <section className="about-page-content services-grid">
       {services.map(service => <article id={service.id} key={service.id}><h2>{service.name[i]}</h2><p>{service.copy[i]}</p></article>)}
-      <Link href={localPath('/contact', locale)} className="cta">{i ? 'Contact Freedom Distribution' : 'Contacter Freedom Distribution'} <b>→</b></Link>
+      <Link prefetch={true} href={localPath('/contact', locale)} className="cta">{i ? 'Contact Freedom Distribution' : 'Contacter Freedom Distribution'} <b>→</b></Link>
     </section>
   </>;
 }

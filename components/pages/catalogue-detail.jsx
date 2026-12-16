@@ -16,7 +16,7 @@ export default function CatalogueFamilyPage({ page, locale }) {
         <Breadcrumbs locale={locale} items={[[t('Catalogue', 'Catalogue'), '/produits'], [page.name, '/catalogue/' + page.slug]]}/>
         <p className="kicker red">{t('Catalogue Freedom', 'Freedom Catalogue')}</p>
         <h1>{page.name}</h1><p>{page.description}</p>
-        <div className="about-actions"><Link className="cta" href={href('/contact?family=' + page.slug)}>{t('Demander un devis', 'Request a quote')} <b>→</b></Link></div>
+        <div className="about-actions"><Link prefetch={true} className="cta" href={href('/contact?family=' + page.slug)}>{t('Demander un devis', 'Request a quote')} <b>→</b></Link></div>
       </div>
       {page.image && <div className="family-hero-image"><img src={media(page.image)} alt={page.name} decoding="async"/></div>}
     </section>

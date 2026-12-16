@@ -67,7 +67,7 @@ export default function ProductPage({ product, locale, meta }) {
         <p className="kicker red">{product.brand} · {t(product.category, en[product.category] || product.category)}</p>
         <h1>{name}</h1><p>{description}</p>
         <div className="hero-product-actions">
-          <Link className="cta" href={quote}>{t('Demander un devis', 'Request a quote')} <b>→</b></Link>
+          <Link prefetch={true} className="cta" href={quote}>{t('Demander un devis', 'Request a quote')} <b>→</b></Link>
           {details && <a href="#technical" className="document-shortcut">{t('Caractéristiques', 'Specifications')}</a>}
           {documents.length > 0 && <a href="#documents" className="document-shortcut">{t('Brochures et fiches PDF', 'PDF brochures and datasheets')}</a>}
           {product.externalUrl && <a className="document-shortcut" href={product.externalUrl} target="_blank" rel="noreferrer">{t('Site du fabricant', 'Manufacturer website')} ↗</a>}
@@ -113,7 +113,7 @@ export default function ProductPage({ product, locale, meta }) {
           <h3>{t('Vidéos du produit', 'Product videos')}</h3><ProductVideos videos={product.videos} locale={locale} />
         </section>}
         <div className="product-quote hero-product-actions product-action-bar">
-          <Link className="cta" href={quote}>{t('Demander un devis', 'Request a quote')} <b>→</b></Link>
+          <Link prefetch={true} className="cta" href={quote}>{t('Demander un devis', 'Request a quote')} <b>→</b></Link>
           <a className="whatsapp-action" href={wa} target="_blank" rel="noopener noreferrer" aria-label={t('Nous contacter sur WhatsApp', 'Contact us on WhatsApp')}>WhatsApp ↗</a>
         </div>
       </div>

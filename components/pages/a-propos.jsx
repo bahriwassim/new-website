@@ -18,7 +18,7 @@ export default function AboutPage({ locale }) {
         <h1>{t('Au service des professionnels ', 'Supporting ')}<em>{t('de la vision.', 'eye care professionals.')}</em></h1>
         <p>{t('Nous distribuons des équipements, des implants et des instruments ophtalmologiques en Tunisie et en Afrique.', 'We distribute ophthalmic equipment, implants and instruments in Tunisia and Africa.')}</p>
         <div className="about-actions">
-          <Link className="cta" href={localPath('/contact', locale)}>{t('Parlons de vos besoins', 'Tell us what you need')} <b aria-hidden="true">→</b></Link>
+          <Link prefetch={true} className="cta" href={localPath('/contact', locale)}>{t('Parlons de vos besoins', 'Tell us what you need')} <b aria-hidden="true">→</b></Link>
           <a className="about-team-link" href="#equipe">{t('Rencontrer notre équipe', 'Meet our team')} <b aria-hidden="true">↓</b></a>
         </div>
       </Reveal>

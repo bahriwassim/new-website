@@ -41,7 +41,7 @@ export default function Home({ locale = 'fr' }) {
         <p className="kicker">Freedom Distribution</p>
         <h1>{t('Matériel ophtalmologique', 'Ophthalmic equipment')}<br/><em>{t('en Tunisie et en Afrique.', 'in Tunisia and Africa.')}</em></h1>
         <p>{t('Freedom Distribution, partenaire MedTech dédié aux équipements, implants et technologies ophtalmologiques de précision pour les cabinets, cliniques et hôpitaux.', 'Freedom Distribution is a MedTech partner supplying precision ophthalmic equipment, implants and technologies for practices, clinics and hospitals.')}</p>
-        <div className="hero-actions"><Link className="cta" href={href('/contact')}>{quote} <b>→</b></Link><Link className="link-light" href={href('/produits')}>{t('Voir le catalogue', 'View the catalogue')} <b>↗</b></Link></div>
+        <div className="hero-actions"><Link prefetch={true} className="cta" href={href('/contact')}>{quote} <b>→</b></Link><Link className="link-light" href={href('/produits')}>{t('Voir le catalogue', 'View the catalogue')} <b>↗</b></Link></div>
       </div></div>
       <a className="hero-scroll" href="#partners"><span>{t('Défiler', 'Scroll')}</span><i aria-hidden="true">↓</i></a>
     </section>
@@ -64,6 +64,6 @@ export default function Home({ locale = 'fr' }) {
       <div className="featured-grid">{featured.map((product, index) => <Reveal key={product.slug} delay={index * .07}><Link href={href('/produits/' + product.slug)} className="product-tile"><div className="product-photo"><img src={media(product.image)} alt={productName(product, locale)} loading="lazy"/></div><small>{product.brand} · {t(product.category, en[product.category])}</small><h3>{product.name}</h3><span>{t('Voir le produit', 'View product')} <b>↗</b></span></Link></Reveal>)}</div>
     </section>
     <section id="services" className="value-section"><Reveal><h2>{t('Au-delà du produit', 'Beyond the product')}</h2></Reveal><div className="value-list">{services.map(service => <Reveal key={service.id}><article><h3><Link href={href('/services#' + service.id)}>{service.name[i]} <span aria-hidden="true">→</span></Link></h3><p>{service.copy[i]}</p></article></Reveal>)}</div></section>
-    <section className="cta-panel"><Reveal><h2>{t('Un besoin spécifique ?', 'Have a specific requirement?')}</h2><Link className="cta" href={href('/contact')}>{quote} <b>→</b></Link></Reveal></section>
+    <section className="cta-panel"><Reveal><h2>{t('Un besoin spécifique ?', 'Have a specific requirement?')}</h2><Link prefetch={true} className="cta" href={href('/contact')}>{quote} <b>→</b></Link></Reveal></section>
   </>;
 }

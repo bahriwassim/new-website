@@ -284,7 +284,10 @@
   .catalog-card, .product-info, .product-hero { overflow-wrap: anywhere; }
   .catalog-filter-sheet { grid-template-columns: minmax(0, 1fr); }
   .catalog-filter-sheet select, .catalog-controls input { min-width: 0; width: 100%; font: inherit; font-size: 16px; }
-  .contact-page form { grid-template-columns: minmax(0, 1fr); }
+  .contact-page > div { display: contents; }
+  .contact-page .quote-heading { grid-row: 1; }
+  .contact-page form { grid-row: 2; grid-template-columns: minmax(0, 1fr); }
+  .contact-page > div > a { margin-top: 0; }
   .contact-page form > * { grid-column: 1; min-width: 0; }
   .contact-page label { font-size: 12px; }
   .contact-page input, .contact-page textarea { font-size: 16px; min-height: 44px; }
