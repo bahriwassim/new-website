@@ -1,5 +1,6 @@
 'use client';
 
+import { ProductSearch } from './product-search';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -65,6 +66,7 @@ export function SiteHeader({ locale }) {
         {section.items.map(item => <Link href={itemPath(item)} key={item.slug}>{translate(item)}</Link>)}
       </details>)}
     </div>}<Link href={href('/fabricants')}>{text.makers}</Link><Link href={href('/services')}>{text.services}</Link><Link href={href('/contact')}>{text.contact}</Link></nav>
+    <ProductSearch locale={locale} closeMenus={closeMenus}/>
     <div className="nav-right">{languages}<Link className="cta small" href={href('/contact')}>{text.quote} <b>↗</b></Link></div>
     <button ref={mobileTrigger} className="hamburger" onClick={() => { setMega(false); setOpen(value => !value); }} aria-label="Menu" aria-expanded={open} aria-controls="site-navigation">{open ? '×' : '☰'}</button>
     {mega && <div className="mega mega-seven" id="desktop-catalogue-menu"><div className="mega-groups">{megaMenu.map(section => <section key={section.slug}><Link className="mega-title" onClick={closeMenus} href={sectionPath(section)}><strong>{translate(section)}</strong></Link>{section.items.map(item => <Link onClick={closeMenus} href={itemPath(item)} key={item.slug}>{translate(item)}</Link>)}</section>)}</div><Link onClick={closeMenus} href={href('/produits')} className="mega-cta"><span>{text.catalog}</span><b>{catalogueLabel} <i>→</i></b></Link></div>}

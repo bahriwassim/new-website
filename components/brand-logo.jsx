@@ -1,6 +1,7 @@
 import { media } from '../lib/catalog';
 
 const logos = {
+  AJL: 'dec2026/logo-ajl.jpg',
   Appassamy: 'revisions/logo-appassamy.jpg',
   Bolan: 'revisions/logo-bolan.png',
   Cristalens: 'logo-fabricant/LOGO_CRISTALENS_RVB.png',

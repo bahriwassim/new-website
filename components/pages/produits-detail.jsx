@@ -1,3 +1,4 @@
+import descriptions from '../../lib/audit-descriptions.json';
 import Link from 'next/link';
 import { PdfBookReader } from '../pdf-book-reader';
 import { ProductVideos } from '../product-videos';
@@ -34,6 +35,7 @@ export default function ProductPage({ product, locale, meta }) {
   const quote = href('/contact?product=' + product.slug);
   const wa = `${whatsapp}?text=${encodeURIComponent(t('Bonjour, je souhaite un devis pour ', 'Hello, I would like a quote for ') + name + '.')}`;
   const documents = (product.documents || []).map(item => ({ ...item, name: english ? englishDocument(item.name) : item.name }));
+  const audit = !english && descriptions[product.slug];
   const overview = details?.overview || (english
     ? `For ophthalmology professionals, ${name} is listed under ${productType(product, locale).toLowerCase()} in the Freedom Distribution catalogue.`
     : `Cette référence ${product.brand} s’adresse aux professionnels de l’ophtalmologie. Consultez sa gamme et ses documents pour comparer les configurations disponibles.`);
@@ -66,9 +68,8 @@ export default function ProductPage({ product, locale, meta }) {
       </aside>
       <div>
         <h2 id="overview">{t('Présentation', 'Overview')}</h2>
-        <p>{description}</p>
-        <p>{overview}</p>
-        {!details && (english ? (englishOverviews[product.slug] && <p>{englishOverviews[product.slug]}</p>) : product.content?.map(paragraph => <p key={paragraph}>{paragraph}</p>))}
+        {audit ? audit.split('\n').map(text => <p key={text}>{text}</p>) : <p>{overview}</p>}
+        {!audit && !details && (english ? (englishOverviews[product.slug] && <p>{englishOverviews[product.slug]}</p>) : product.content?.map(paragraph => <p key={paragraph}>{paragraph}</p>))}
         {details && <section id="technical" className="product-section">
           <h3>{t('Caractéristiques techniques', 'Technical specifications')}</h3>
           <table className="product-specs"><tbody>{details.specs.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>

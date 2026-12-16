@@ -73,6 +73,6 @@ export async function routeMetadata({ params }, locale) {
 export async function SiteRoute({ locale, params, searchParams }) {
   const route = await resolve(params, locale);
   const { View, ...props } = route;
-  const query = route.path === '/contact' || route.path === '/produits' ? await searchParams : {};
+  const query = route.path === '/produits' ? await searchParams : {};
   return <View locale={locale} {...props} query={query || {}} meta={metadataFor(route, locale)} />;
 }
