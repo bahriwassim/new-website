@@ -11,6 +11,22 @@ import { englishDescriptions, productDetails, productName, productType } from '.
 import { en } from '../../lib/translations';
 import { englishOverviews } from '../../lib/product-overviews-en';
 
+// Reader order is independent of the source cited by the technical table.
+const raynerBrochure = { name: 'Brochure Rayner – Ophthalmic Solutions', file: 'revisions/sophi.pdf' };
+const preferredFiles = {
+  'meridian-5g': 'dec2026/meridian-5g.pdf',
+  'takagi-om6': 'MICROSCOPE/TAKAGI/OM-6-EN-std-20240611.pdf',
+  'takagi-om9': 'MICROSCOPE/TAKAGI/OM-9-EN-std-20240611.pdf',
+  'takagi-om19': 'MICROSCOPE/TAKAGI/OM-19-EN-std-20240611.pdf'
+};
+
+function readerDocuments(product) {
+  const documents = product.documents || [];
+  const first = product.brand === 'Rayner' ? raynerBrochure
+    : documents.find(item => item.file === preferredFiles[product.slug]);
+  return first ? [first, ...documents.filter(item => item.file !== first.file)] : documents;
+}
+
 function englishDocument(name) {
   return name.replace(/^Fiche technique /, 'Datasheet: ').replace(/^Guide de chargement /, 'Loading guide: ')
     .replace(/^Brochure patient /, 'Patient brochure: ').replace(/^Brochure /, 'Brochure: ')
@@ -34,7 +50,7 @@ export default function ProductPage({ product, locale, meta }) {
     .sort((a, b) => Number(b.sub === product.sub) - Number(a.sub === product.sub)).slice(0, 3);
   const quote = href('/contact?product=' + product.slug);
   const wa = `${whatsapp}?text=${encodeURIComponent(t('Bonjour, je souhaite un devis pour ', 'Hello, I would like a quote for ') + name + '.')}`;
-  const documents = (product.documents || []).map(item => ({ ...item, name: english ? englishDocument(item.name) : item.name }));
+  const documents = readerDocuments(product).map(item => ({ ...item, name: english ? englishDocument(item.name) : item.name }));
   const audit = !english && descriptions[product.slug];
   const overview = details?.overview || (english
     ? `For ophthalmology professionals, ${name} is listed under ${productType(product, locale).toLowerCase()} in the Freedom Distribution catalogue.`
@@ -73,7 +89,7 @@ export default function ProductPage({ product, locale, meta }) {
         {details && <section id="technical" className="product-section">
           <h3>{t('Caractéristiques techniques', 'Technical specifications')}</h3>
           <table className="product-specs"><tbody>{details.specs.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>
-          <p><a href={media(documents[0].file) + '#page=' + details.page}>{t(`Source : brochure fabricant, p. ${details.page} (PDF)`, `Source: manufacturer brochure, p. ${details.page} (PDF)`)}</a></p>
+          <p><a href={media(product.documents[0].file) + '#page=' + details.page}>{t(`Source : brochure fabricant, p. ${details.page} (PDF)`, `Source: manufacturer brochure, p. ${details.page} (PDF)`)}</a></p>
         </section>}
         <section id="applications" className="product-section">
           <h3>{t('Applications cliniques', 'Clinical applications')}</h3>
@@ -91,7 +107,7 @@ export default function ProductPage({ product, locale, meta }) {
         </div>
         {documents.length > 0 && <section className="documents" id="documents">
           <h3>{t('Brochures et fiches techniques', 'Brochures and datasheets')}</h3>
-          <PdfBookReader documents={documents} locale={locale} productName={product.name} />
+          <PdfBookReader key={product.slug} documents={documents} locale={locale} productName={product.name} />
         </section>}
         {product.videos?.length > 0 && <section className="documents">
           <h3>{t('Vidéos du produit', 'Product videos')}</h3><ProductVideos videos={product.videos} locale={locale} />
